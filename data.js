@@ -17,19 +17,19 @@ window.PEBBLE = {
   ],
   spots: [
     /* ---------- Golf & Horse Country ---------- */
-    { id: "pbnational", cat: "golf", group: "Golf · Palm Beach National", name: "Palm Beach National Golf Course", tag: "This home sits directly on the course",
-      desc: "An 18-hole public golf course designed by Joe Lee, with a driving range and the Smashers clubhouse bar & grill. Call the golf shop for tee times.",
+    { id: "pbnational", cat: "golf", group: "Golf · Palm Beach National", name: "Palm Beach National Golf Course", tag: "Backs onto the course · enter via clubhouse",
+      desc: "An 18-hole public golf course designed by Joe Lee, with a driving range and the Smashers clubhouse bar & grill. The home sits right on the course, though there\u2019s no direct access onto the course from the property—take the quick 3–4 minute drive around to the clubhouse entrance on Saint Andrews Rd to check in and play.",
       address: "7500 Saint Andrews Rd, West Palm Beach, FL 33467", phone: "561-965-3381", phoneLabel: "Golf Shop & Tee Times", drive: "about 3–4 min",
       fees: {
-        title: "Green fees",
+        title: "Green fees (typical winter rates)",
         lines: [
-          "Standard green fees aren\u2019t posted. The course prices tee times dynamically by season, day of the week, and time of day, so you\u2019ll see the live rate when you book.",
-          "Smash Pass members ($29/month) can play Sunset Golf for as low as $19 per round."
+          "18 holes · Morning: ~$99–$109 · Midday: ~$69–$79 · Afternoon (2–3 PM): ~$49 · Twilight (after 3 PM): ~$34.",
+          "9 holes (early weekday mornings): ~$54. Online bookings include a $2.49 convenience fee; Smash Pass members ($29/mo) can play Sunset Golf from $19."
         ],
-        note: "For today\u2019s rate, call the golf shop or check the tee-time booking page.",
-        link: "https://palm-beach-national.book.teeitup.com/", linkLabel: "Tee-time booking"
+        note: "Rates vary by season, day, and tee time—check live availability online:",
+        link: "https://palm-beach-national.book.teeitup.com/?course=3662", linkLabel: "Book tee times"
       },
-      feesShort: "Dynamic green fees · Sunset Golf from $19 for Smash Pass members",
+      feesShort: "18 holes ~$34–$109 (twilight to morning) · +$2.49 online fee",
       lat: 26.626288, lng: -80.16501 },
     { id: "dakota", cat: "golf", group: "Horseback riding nearby", name: "Dakota Hills Stables", tag: "Nearby stable",
       desc: "A nearby Wellington-area stable offering boarding, lessons, training, and showing.",
