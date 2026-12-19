@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A3D">
+<meta name="description" content="Digital guest guidebook for the Golf Course Villa by Sand and Stay: directly on Palm Beach National Golf Course, West Lake Worth near Wellington, FL. House guide, interactive local map, day plans, groceries and emergency info.">
+<meta name="robots" content="noindex">
+<title>Golf Course Villa · Digital Guidebook · Sand and Stay</title>
+<link rel="icon" href="./img/emblem.png">
+<link rel="apple-touch-icon" href="./img/emblem.png">
+<link rel="preload" href="./img/cover-golf-horse.jpg" as="image">
+<link rel="stylesheet" href="./vendor/leaflet.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ============ Top bar ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Sand and Stay · back to top">
+    <img src="./img/emblem.png" alt="" width="44" height="23">
+    <span class="brand-txt"><b>Sand and Stay</b><small>Golf Course Villa</small></span>
+  </a>
+  <nav class="jump" id="jump" aria-label="Quick jump">
+    <a href="#map" data-jump="map">Interactive Map</a>
+    <a href="#house" data-jump="house">House Guide</a>
+    <a href="#plans" data-jump="plans">Plan My Day</a>
+    <a href="#map" data-jump="map" data-filter="golf">Golf &amp; Horses</a>
+    <a href="#map" data-jump="map" data-filter="groceries">Groceries</a>
+    <a href="#map" data-jump="map" data-filter="emergency">Emergency</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ Hero ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <img class="hero-img" src="./img/cover-golf-horse.jpg" alt="Two horses grazing beside a white fence, with royal palms and a golf green at sunset" width="864" height="1152" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow"><span></span>Sand and Stay · Guest Guidebook<span></span></div>
+    <h1 id="heroTitle">Golf Course<br><em>Villa</em></h1>
+    <p class="hero-sub">Directly on Palm Beach National Golf Course<br>West Lake Worth / Near Wellington, FL</p>
+    <div class="hero-chips" aria-label="The home">
+      <span>3 bedrooms</span><span>2 baths</span><span>Sleeps 7</span><span>Private pool</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#map">Explore the Map</a>
+      <a class="btn btn-ghost" href="#house">House Guide</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8c25-6 50-6 75 0s50 6 75 0 50-6 75 0 50 6 75 0 50-6 75 0 25 3 25 3V14H0z"/></svg>
+</section>
+
+<!-- ============ Welcome ============ -->
+<section class="welcome wrap" aria-labelledby="welcomeTitle">
+  <div class="kicker">Welcome</div>
+  <h2 id="welcomeTitle">We’re so happy to welcome you</h2>
+  <p>This three-bedroom home sits directly on Palm Beach National Golf Course. Wake up to sweeping fairway views, enjoy your morning coffee by the private pool overlooking the greens, and step out for a round of golf practically right next door.</p>
+  <p>You’re also just minutes from Wellington’s world-famous horse country and the Palm Beach beaches. Whether you’re a golfer, a horse lover, or simply looking to relax by the pool, we hope this home gives you a place to slow down and feel right at home.</p>
+  <div class="signoff">Warmly,<br><b>Michael &amp; Vittoria Bean</b><small>Your hosts · Sand and Stay</small></div>
+</section>
+
+<!-- ============ At a glance ============ -->
+<section class="glance wrap" aria-label="At a glance">
+  <div class="glance-grid">
+    <div class="g-card">
+      <div class="g-ico" data-ico="pin"></div>
+      <div><small>Address</small><b>3322 Pebble Beach Dr<br>Lake Worth, FL 33467</b>
+        <div class="g-links"><a href="https://maps.apple.com/?daddr=3322+Pebble+Beach+Dr,+Lake+Worth,+FL+33467" target="_blank" rel="noopener">Apple Maps</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3322+Pebble+Beach+Dr,+Lake+Worth,+FL+33467" target="_blank" rel="noopener">Google Maps</a></div>
+      </div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="key"></div>
+      <div><small>Check-In · 4:00 PM</small><b>Self check-in</b><p>Your personal entry code and arrival instructions are sent before your stay.</p></div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="clock"></div>
+      <div><small>Check-Out</small><b>10:00 AM</b><p>Simply lock the door behind you. No check-out instructions.</p></div>
+    </div>
+    <div class="g-card">
+      <div class="g-ico" data-ico="wifi"></div>
+      <div><small>Wi-Fi &amp; Door Code</small><b>In your arrival message</b><p>Your Wi-Fi details and personal door code are in the arrival message we sent before your stay.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Map ============ -->
+<section class="sec" id="map" aria-labelledby="mapTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Local favorites</div>
+    <h2 id="mapTitle">Interactive Map</h2>
+    <p>Welcome to West Lake Worth &amp; Wellington! Tap a category to filter the map and list, or tap a pin to see the details.</p>
+  </div>
+  <div class="wrap">
+    <div class="map-shell">
+      <div id="leaflet" role="region" aria-label="Map of places near the Golf Course Villa"></div>
+      <button class="map-reset" id="mapReset" type="button" aria-label="Fit all visible pins">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fit pins</span>
+      </button>
+    </div>
+  </div>
+  <div class="filters-wrap" id="filtersWrap">
+    <div class="filters" id="filters" role="tablist" aria-label="Filter places by category"></div>
+  </div>
+  <div class="wrap">
+    <div class="list-meta"><span id="listCount"></span><span class="legend"><i class="lg-home"></i> Your villa</span></div>
+    <div id="emergencyPanel" class="emergency-panel" hidden>
+      <div class="emg-banner">
+        <div class="emg-911">IN AN EMERGENCY, CALL <a href="tel:911">911</a>.</div>
+        <p>For police, fire, or medical emergencies, call 911.</p>
+      </div>
+      <div class="emg-calls">
+        <a class="emg-call" href="tel:18002221222"><small>Poison Control</small><b>1-800-222-1222</b></a>
+        <a class="emg-call" href="tel:5616883400"><small>Police, non-emergency · Palm Beach County Sheriff’s Office</small><b>561-688-3400</b></a>
+      </div>
+      <p class="emg-safety"><b>Safety in the home:</b> A fire extinguisher, a smoke detector, and a first aid kit are provided in the home.</p>
+    </div>
+    <div id="spotList" class="spot-list" aria-live="polite"></div>
+    <aside class="advice">
+      <div class="kicker">A little local advice</div>
+      <ul>
+        <li>Wellington gets especially busy during winter equestrian season, so allow extra time when heading to restaurants and events.</li>
+        <li>Weekend breakfast spots can get busy. Arriving early is always a good idea.</li>
+        <li>If you’re planning a beach day, bring sunscreen, water, and beach towels.</li>
+        <li>Check restaurant hours and event schedules before heading out, as seasonal hours can change.</li>
+        <li>Don’t hesitate to ask us if you need a recommendation. We are always happy to help!</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ House Guide ============ -->
+<section class="sec sec-alt" id="house" aria-labelledby="houseTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Around the home</div>
+    <h2 id="houseTitle">House Guide</h2>
+    <p>Everything you need to know about the villa. Tap a card to open it.</p>
+  </div>
+  <div class="wrap">
+    <div class="warn" role="note">
+      <div class="warn-ico" aria-hidden="true">!</div>
+      <div>
+        <b>Laundry-Area Door</b>
+        <p>Please always leave the door leading to the laundry area <strong>SHUT</strong> at all times. Leaving it open can seriously damage the A/C.</p>
+      </div>
+    </div>
+
+    <div class="acc" id="accordion">
+      <details class="acc-item" open>
+        <summary><span class="acc-ico" data-ico="clock"></span><span class="acc-t">Check-In &amp; Check-Out</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <div class="times">
+            <div><small>Check-In</small><b>4:00 PM</b><span>Self check-in</span></div>
+            <div><small>Check-Out</small><b>10:00 AM</b><span>Lock the door behind you</span></div>
+          </div>
+          <p><b>Check-in:</b> Self check-in. Your personal door code and arrival instructions are sent to you before your stay. If the code doesn’t work, message us through the booking platform you booked through and we’ll help. There is one small step at the entrance.</p>
+          <div class="checkout-note">
+            <b>No check-out instructions.</b>
+            <p>Simply lock the door behind you when you head out by 10:00 AM — there’s no need to message us when you leave.</p>
+            <p>If you have a moment, we’d appreciate you starting the dishwasher before you go — and that’s it.</p>
+          </div>
+          <p>Late check-out must be approved in advance. Late check-out and other upgrade options are available upon availability in the Guesty guest app.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="key"></span><span class="acc-t">Entry, Parking &amp; Bedrooms</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p><b>Entry:</b> Self check-in. Your personal door code and arrival instructions are sent to you before your stay. There is one small step at the entrance.</p>
+          <p><b>Parking:</b> Park in the driveway, which fits up to 4 cars. The garage stays closed for the owner. Please keep the driveway clear and don’t block the neighbors.</p>
+          <p><b>Bedrooms:</b> The home is single-level, with 3 bedrooms and 2 baths: one king bed, two queen beds, and a couch for the seventh guest.</p>
+          <p><b>Baby essentials:</b> A Pack ’n Play travel crib and a high chair are available upon request. Toys, board games, and children’s dinnerware are also provided.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="pool"></span><span class="acc-t">Pool &amp; Fenced Backyard · Golf-Course Views</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>The home sits directly on Palm Beach National Golf Course, and the large private pool and fenced backyard look out over the fairways. The backyard is yours to enjoy. Pool toys are provided. The pool is not heated, so the water temperature can vary.</p>
+          <p class="soft-alert"><b>Pool safety:</b> Please watch your children closely around the pool at all times — never leave children unattended by the pool. No glass in or around the pool area; plastic drinkware is provided for poolside.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="grill"></span><span class="acc-t">Built-in BBQ &amp; Yard Games</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>The backyard has a built-in stainless steel gas grill, outdoor dining, a shaded lounge area, bag toss, and 4-in-a-row. Please clean the grill after each use.</p>
+          <p><b>Please note:</b> we do not provide propane for the gas grill. You can grab or exchange a propane tank at nearby Publix, Walmart, or gas stations.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="kitchen"></span><span class="acc-t">Kitchen &amp; Laundry</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>The kitchen has a stocked Keurig coffee bar and a dishwasher. A washer and dryer are available in the laundry area, with detergent and basic supplies provided.</p>
+          <p class="soft-alert"><b>Laundry-area door:</b> Please always leave the door leading to the laundry area SHUT at all times — leaving it open can seriously damage the A/C.</p>
+          <p><b>Air conditioning:</b> The home has central air conditioning and heating.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="tv"></span><span class="acc-t">TV &amp; Streaming</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Smart TVs are in the living room and two bedrooms, with Netflix. Cable TV is not provided; you’re welcome to sign in to your own streaming apps over the Wi-Fi.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="wifi"></span><span class="acc-t">Wi-Fi</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Your Wi-Fi network and password are in the arrival message we sent before your stay. Can’t find them? Message us through the booking platform you booked through and we’ll resend them.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="trash"></span><span class="acc-t">Trash</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>The bins are in front of the garage. Trash is picked up Wednesday and Saturday mornings, so please put the bins out Tuesday and Friday evenings.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="rules"></span><span class="acc-t">House Rules</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <ul class="rules">
+            <li><b>Laundry area door</b><span>Please always leave the door leading to the laundry area SHUT at all times. Leaving it open can seriously damage the A/C.</span></li>
+            <li><b>Quiet hours</b><span>Quiet hours are 10:00 PM to 8:00 AM, out of respect for neighbors.</span></li>
+            <li><b>Guests &amp; events</b><span>No parties or events. Only guests listed on the reservation may stay overnight, up to 7 guests. Daytime visitors require prior approval.</span></li>
+            <li><b>No smoking allowed</b><span>No smoking or vaping of any kind on the property.</span></li>
+            <li><b>Pets</b><span>Pets are considered case by case and allowed only with prior approval. There is a $150 pet fee for approved pets.</span></li>
+            <li><b>Pool safety</b><span>Please watch your children closely around the pool at all times — never leave children unattended by the pool. No glass is allowed in or around the pool area; plastic drinkware is provided.</span></li>
+            <li><b>Parking</b><span>Driveway parking for up to 4 cars. The garage stays closed for the owner. Please keep the driveway clear and don’t block neighbors.</span></li>
+            <li><b>Grill</b><span>Please clean the BBQ grill after each use.</span></li>
+            <li><b>Exterior cameras</b><span>Outdoor cameras are present at the home.</span></li>
+            <li><b>Check-in &amp; check-out</b><span>Check-in is 4:00 PM. Check-out is 10:00 AM. Late check-out must be approved in advance.</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><span class="acc-ico" data-ico="help"></span><span class="acc-t">If Something Isn’t Working or Is Missing</span><span class="acc-x" aria-hidden="true"></span></summary>
+        <div class="acc-body">
+          <p>Please message us through the booking platform you booked through right away and include a photo if you can. We’ll help take care of it.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Questions -->
+    <div class="contact" id="contact">
+      <img class="contact-photo" src="./img/hosts.jpg" alt="Michael &amp; Vittoria Bean" width="700" height="705" loading="lazy">
+      <div class="kicker light">Your hosts · Sand and Stay</div>
+      <h3>Questions During Your Stay?</h3>
+      <p class="contact-note">For the fastest response, we prefer you reach out through the booking platform you booked through (Airbnb, Vrbo, or direct), since more of our team is monitoring it.</p>
+      <div class="contact-btns">
+        <a class="cbtn" href="tel:5612518164"><small>Michael (Primary)</small><b>561-251-8164</b></a>
+        <a class="cbtn" href="tel:7024662544"><small>Vittoria</small><b>702-466-2544</b></a>
+        <a class="cbtn cbtn-wide" href="mailto:hello@sandandstay.com"><small>Email</small><b>hello@sandandstay.com</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Plan My Day ============ -->
+<section class="sec" id="plans" aria-labelledby="plansTitle">
+  <div class="wrap sec-head">
+    <div class="kicker">Curated itineraries</div>
+    <h2 id="plansTitle">Plan My Day</h2>
+    <p>Four relaxed days around the villa, golf course, Wellington’s horse country, and the beach. Tap any stop to see it on the map.</p>
+  </div>
+  <div class="wrap plans" id="planList"></div>
+</section>
+
+<!-- ============ Book Direct ============ -->
+<section class="sec book" id="book" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <div class="book-card">
+      <div class="kicker light">Next time</div>
+      <h2 id="bookTitle">Come Back &amp; Save as a Returning Guest</h2>
+      <p>Loved your stay at the Golf Course Villa? Planning a return trip? Book direct at <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a> and mention you’re a returning guest for a special discount on your next stay here — with zero third-party platform fees.</p>
+      <p class="book-small">We pass our direct-booking savings on to you. Direct bookings also include free early check-in, as early as 2:00 PM, when the same-day turnover allows it.</p>
+      <a class="btn btn-gold" href="https://sandandstay.com" target="_blank" rel="noopener">Book Direct at sandandstay.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="./img/emblem.png" alt="" width="72" height="37" loading="lazy">
+  <p class="foot-thanks">Thank you for staying with us.</p>
+  <p>We hope you love your time near Wellington and come back to see us again.</p>
+  <p><b>Golf Course Villa</b> · 3322 Pebble Beach Dr, Lake Worth, FL 33467</p>
+  <p>Hosted by <b>Michael &amp; Vittoria Bean</b></p>
+  <p class="foot-brand">Sand and Stay · <a href="https://sandandstay.com" target="_blank" rel="noopener">sandandstay.com</a></p>
+  <p class="foot-note">Drive times are approximate. Seasonal businesses and attractions change hours through the year, so please check before you go.</p>
+</footer>
+
+<nav class="bottomnav" aria-label="Guidebook sections">
+  <a href="#map" data-jump="map"><span data-ico="map"></span>Map</a>
+  <a href="#house" data-jump="house"><span data-ico="home"></span>House</a>
+  <a href="#plans" data-jump="plans"><span data-ico="sun"></span>Plan</a>
+  <a href="#contact" data-jump="contact"><span data-ico="phone"></span>Contact</a>
+</nav>
+
+<script src="./vendor/leaflet.js"></script>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
