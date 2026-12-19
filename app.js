@@ -8,7 +8,8 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const telHref = p => "tel:" + String(p).replace(/[^\d+]/g, "");
   const dest = s => encodeURIComponent((s.name ? s.name + ", " : "") + s.address).replace(/%20/g, "+");
-  const gmaps = s => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(s.address);
+  const ORIGIN = "3322 Pebble Beach Dr, Lake Worth, FL 33467";
+  const gmaps = s => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ORIGIN).replace(/%20/g, "+") + "&destination=" + encodeURIComponent(s.address);
   const amaps = s => "https://maps.apple.com/?daddr=" + encodeURIComponent(s.address);
 
   const I = {
@@ -35,7 +36,7 @@
   document.querySelectorAll("[data-ico]").forEach(el => { const k = el.getAttribute("data-ico"); if (I[k]) el.innerHTML = I[k]; });
 
   /* ---------------- Map ---------------- */
-  const map = L.map("leaflet", { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true });
+  const map = L.map("leaflet", { zoomControl: false, attributionControl: true, scrollWheelZoom: false, tap: true });
   const esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
     attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS', maxZoom: 19
   });
@@ -43,6 +44,7 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 19
   });
   esri.addTo(map);
+  L.control.zoom({ position: "bottomleft" }).addTo(map);
   let tileErr = 0;
   esri.on("tileerror", () => { if (++tileErr > 3 && map.hasLayer(esri)) { map.removeLayer(esri); osm.addTo(map); } });
 
@@ -71,7 +73,7 @@
   const layer = L.layerGroup().addTo(map);
   D.spots.forEach(s => {
     const m = L.marker([s.lat, s.lng], { icon: pinIcon(s, false), title: s.name });
-    m.bindPopup(() => '<div style="--c:' + CATS[s.cat].color + '"><div class="pop-cat">' + esc(CATS[s.cat].label) + '</div><div class="pop-name">' + esc(s.name) + (s.price ? ' <small>' + esc(s.price) + "</small>" : "") + '</div><div class="pop-sub">' + esc(s.drive || s.address) + '</div><a class="pop-btn" href="#spot-' + s.id + '" data-goto="' + s.id + '">View details</a></div>');
+    m.bindPopup(() => '<div style="--c:' + CATS[s.cat].color + '"><div class="pop-cat">' + esc(CATS[s.cat].label) + '</div><div class="pop-name">' + esc(s.name) + (s.price ? ' <small>' + esc(s.price) + "</small>" : "") + '</div><div class="pop-sub">' + esc(s.drive ? "Drive: " + s.drive : s.address) + '</div>' + (s.feesShort ? '<div class="pop-fees">' + esc(s.feesShort) + "</div>" : "") + '<div class="pop-actions"><a class="pop-btn" href="#spot-' + s.id + '" data-goto="' + s.id + '">View details</a><a class="pop-btn pop-dir" href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps Directions</a></div></div>', { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 8] });
     m.on("click", () => highlightCard(s.id, false));
     markers[s.id] = m;
   });
@@ -104,6 +106,7 @@
         (badges.length ? '<div class="badges">' + badges.join("") + "</div>" : "") + "</div>" +
       "</div>" +
       (s.desc ? '<p class="spot-desc">' + esc(s.desc) + "</p>" : "") +
+      (s.fees ? '<div class="spot-fees"><div class="fees-title">' + esc(s.fees.title) + "</div>" + s.fees.lines.map(l => "<p>" + esc(l) + "</p>").join("") + (s.fees.note ? '<p class="fees-note">' + esc(s.fees.note) + (s.fees.link ? ' <a href="' + esc(s.fees.link) + '" target="_blank" rel="noopener">' + esc(s.fees.linkLabel || "Booking") + "</a>" : "") + "</p>" : "") + "</div>" : "") +
       '<div class="spot-meta">' +
         '<div class="row">' + I.pin + "<span>" + esc(s.address) + "</span></div>" +
         (s.phone ? '<div class="row">' + I.phone + '<span>' + (s.phoneLabel ? '<span class="lbl">' + esc(s.phoneLabel) + ": </span>" : "") + '<a href="' + telHref(s.phone) + '">' + esc(s.phone) + "</a></span></div>" : "") +
@@ -112,7 +115,7 @@
       '<div class="spot-actions">' +
         (s.phone ? '<a class="primary" href="' + telHref(s.phone) + '">' + I.phone + "Call " + esc(s.phone) + "</a>" : "") +
         '<a href="' + amaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Apple Maps</a>" +
-        '<a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Google Maps</a>" +
+        '<a href="' + gmaps(s) + '" target="_blank" rel="noopener">' + I.nav + "Google Maps Directions</a>" +
       "</div>" +
     "</article>";
   }
