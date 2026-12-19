@@ -273,3 +273,17 @@ button { font: inherit; }
   .plans { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Green fees (golf) */
+.spot-fees { margin-top: 11px; padding: 10px 12px; border-radius: 12px; background: var(--cream, #f7f3ea); border: 1px solid var(--line); }
+.spot-fees .fees-title { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--sage, #5E7A52); }
+.spot-fees p { margin: 5px 0 0; font-size: 13px; line-height: 1.45; color: #3f4a57; }
+.spot-fees .fees-note { font-size: 12.5px; color: var(--muted); }
+.spot-fees a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--gold); white-space: nowrap; }
+.pop-fees { margin-top: 5px; font-size: 11.5px; line-height: 1.35; color: #44603A; font-weight: 600; }
+.pop-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pop-actions .pop-btn { margin-top: 0; }
+.pop-btn.pop-dir { background: #fff; color: var(--navy) !important; border: 1px solid var(--navy); }
+.wifi-pw { color: var(--navy) !important; }
+.wifi-pw b { display: inline; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.spot-actions a, .pop-actions .pop-btn { white-space: nowrap; }
